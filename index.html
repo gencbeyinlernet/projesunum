@@ -34,10 +34,25 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0E1626}
 nav{position:fixed;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;background:#17233B;color:#F7F8F5;border:1px solid #4A5670;border-radius:8px;font:16px Inter,Arial,sans-serif}
 nav button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
 nav button:disabled{opacity:.35;cursor:default}
+body.locked #deck,body.locked nav,body:not(.locked) #login{display:none!important}
+#login{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#17233B;border-left:12px solid #F2B33D;font:16px/1.4 Inter,Arial,sans-serif}
+#login form{box-sizing:border-box;width:100%;max-width:380px;padding:32px;background:#F7F8F5;color:#17233B;border-radius:8px}
+#login h1{font-size:28px;margin-bottom:24px}
+#login label{display:block;font-weight:600;margin-bottom:6px}
+#login input{box-sizing:border-box;width:100%;height:46px;margin-bottom:18px;padding:0 12px;font:inherit;color:inherit;background:#fff;border:1px solid #4A5670;border-radius:6px}
+#login button{width:100%;height:48px;border:0;border-radius:6px;background:#F2B33D;color:#17233B;font:600 16px Inter,Arial,sans-serif;cursor:pointer}
+#login :focus-visible{outline:3px solid #06A795;outline-offset:2px}
+#error{min-height:22px;margin-top:14px;font-size:16px;color:#A3182B}
 @media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}nav{display:none}#deck{position:static;transform:none!important;height:auto}#deck section{display:block;position:relative;height:1080px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="login"><form>
+<h1>Sunuma giriş</h1>
+<label for="user">Kullanıcı adı</label><input id="user" autocomplete="username" autocapitalize="none" required>
+<label for="pass">Şifre</label><input id="pass" type="password" inputmode="numeric" autocomplete="current-password" required>
+<button>Giriş yap</button><p id="error" role="alert"></p>
+</form></div>
 <main id="deck">
 <section id="kapak" class="dark">
 <div style="position:absolute;left:0;top:0;width:32px;height:1080px;background:#F2B33D"></div>
@@ -104,13 +119,20 @@ nav button:disabled{opacity:.35;cursor:default}
 <script>
 const deck=document.getElementById('deck'),slides=[...deck.children],prev=document.getElementById('prev'),next=document.getElementById('next');
 let n=0,x0=null;
+// Basit giriş ekranı: gerçek güvenlik sağlamaz, bilgiler sayfa kaynağında görünür.
+const USER='burak',PASS='1234',locked=()=>document.body.classList.contains('locked');
+const unlock=()=>document.body.classList.remove('locked');
+try{if(sessionStorage.getItem('giris')==='1')unlock()}catch{}
+document.querySelector('#login form').addEventListener('submit',e=>{e.preventDefault();const u=document.getElementById('user'),p=document.getElementById('pass');
+if(u.value.trim().toLowerCase()===USER&&p.value.replace(/\s/g,'')===PASS){unlock();try{sessionStorage.setItem('giris','1')}catch{}p.value='';next.focus()}
+else{document.getElementById('error').textContent='Kullanıcı adı veya şifre hatalı.';p.value='';p.focus()}});
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform=`scale(${k}) translate(-50%,-50%)`}
 function show(i,save=true){n=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('on',j===n));document.getElementById('count').textContent=`${n+1} / ${slides.length}`;prev.disabled=n===0;next.disabled=n===slides.length-1;if(save)history.replaceState(null,'','#'+(n+1))}
 const fromHash=()=>show((parseInt(location.hash.slice(1))||1)-1,false);
 prev.onclick=()=>show(n-1);next.onclick=()=>show(n+1);
-addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName==='BUTTON')return;if(['ArrowRight','PageDown',' '].includes(e.key))show(n+1);else if(['ArrowLeft','PageUp'].includes(e.key))show(n-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1)});
+addEventListener('keydown',e=>{if(locked())return;if(e.key===' '&&e.target.tagName==='BUTTON')return;if(['ArrowRight','PageDown',' '].includes(e.key))show(n+1);else if(['ArrowLeft','PageUp'].includes(e.key))show(n-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1)});
 addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(n+(d<0?1:-1))});
+addEventListener('touchend',e=>{if(locked())return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(n+(d<0?1:-1))});
 addEventListener('resize',fit);addEventListener('hashchange',fromHash);fit();fromHash();
 </script>
 </body>

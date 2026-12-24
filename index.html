@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ölçme ve Değerlendirmede Yapay Zekâ</title>
+<meta name="description" content="Ölçme ve değerlendirmede yapay zekâ kullanımı: olanaklar, sınırlılıklar ve öneriler.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:wght@400;600&amp;display=swap">
+<style>
+
+section{padding:128px;box-sizing:border-box;background:#F7F8F5;color:#17233B;font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.4}
+section.dark{background:#17233B;color:#F7F8F5}
+section.accent{background:#F2B33D;color:#17233B}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;line-height:1.1;font-weight:700}
+h1{font-size:112px}h2{font-size:64px;margin-bottom:56px}h3{font-size:40px;margin-bottom:16px}
+p{margin:0;font-size:32px}
+.lead{font-size:40px;line-height:1.35}
+.row{display:flex;gap:40px}
+.card{flex:1;box-sizing:border-box;padding:48px;background:#E4EAF3}
+.card.night{background:#17233B;color:#F7F8F5}
+.card.sun{background:#F2B33D}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:112px;font-weight:700;line-height:1.1}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.2;color:#4A5670}
+table{width:1664px;border-collapse:collapse;font-size:28px;line-height:1.3}
+th{text-align:left;background:#17233B;color:#F7F8F5;padding:18px 24px;font-weight:600}
+td{padding:20px 24px;border-bottom:2px solid #C5CEDD;vertical-align:top}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px 72px}
+.refs p{font-size:24px;line-height:1.35}
+
+html,body{margin:0;height:100%;overflow:hidden;background:#0E1626}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#deck section{position:absolute;inset:0;overflow:hidden;display:none}
+#deck section.on{display:block}
+nav{position:fixed;right:12px;bottom:12px;display:flex;align-items:center;gap:4px;background:#17233B;color:#F7F8F5;border:1px solid #4A5670;border-radius:8px;font:16px Inter,Arial,sans-serif}
+nav button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
+nav button:disabled{opacity:.35;cursor:default}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}nav{display:none}#deck{position:static;transform:none!important;height:auto}#deck section{display:block;position:relative;height:1080px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main id="deck">
+<section id="kapak" class="dark">
+<div style="position:absolute;left:0;top:0;width:32px;height:1080px;background:#F2B33D"></div>
+<h1 style="margin-top:150px">Ölçme ve Değerlendirmede Yapay Zekâ</h1>
+<p class="lead" style="margin-top:48px;color:#F2B33D">Olanaklar, sınırlılıklar ve öneriler</p>
+<p style="position:absolute;left:128px;bottom:128px;width:1200px">Burak Turgut · Aralık 2026</p>
+</section>
+<section id="kavram" class="">
+<h2>Ölçme sayı verir, değerlendirme karar verir</h2>
+<div class="row"><div class="card"><h3>Ölçme</h3><p>Bir niteliği gözleyip sonucu sayı veya sembolle ifade etmek.</p><p style="margin-top:32px"><b>Hata olursa:</b> puan bozulur.</p></div>
+<div class="card"><h3>Değerlendirme</h3><p>Sonucu bir ölçütle karşılaştırıp karara dönüştürmek.</p><p style="margin-top:32px"><b>Hata olursa:</b> öğrenci hakkındaki karar bozulur.</p></div></div>
+<div class="card sun" style="margin-top:40px"><p class="lead">Yapay zekâ öğretmenin yerine karar vermez; insan denetiminde çalışan bir yardımcıdır.</p></div>
+</section>
+<section id="alanlar" class="">
+<h2>Altı kullanım alanı, altı denetim noktası</h2><table><tr><th>Alan</th><th>Yarar</th><th>Sınırlılık</th><th>İnsan denetimi</th></tr><tr><td><b>Madde yazımı</b></td><td>Kısa sürede çok sayıda taslak</td><td>Zayıf çeldirici, bilgi hatası</td><td>Uzman incelemesi</td></tr><tr><td><b>Açık uçlu puanlama</b></td><td>Hız, tüm yanıtlara aynı ölçüt</td><td>Uyum bağlama göre değişir</td><td>Örneklemde çift puanlama</td></tr><tr><td><b>Uyarlamalı test</b></td><td>Düzeye uygun, daha kısa test</td><td>Geniş madde havuzu gerekir</td><td>Psikometrik analiz</td></tr><tr><td><b>Geri bildirim</b></td><td>Anında, kişiye özel dönüt</td><td>Yanlış veya yüzeysel açıklama</td><td>Dönütleri örnekleyip okumak</td></tr><tr><td><b>Öğrenme analitiği</b></td><td>Eksik kazanımı erken görme</td><td>Etiketlenme, gizlilik</td><td>Karar öğretmende kalır</td></tr><tr><td><b>Gözetim, metin tespiti</b></td><td>Olağan dışı durumu işaretler</td><td>Yanlış suçlama</td><td>İşaret tek başına kanıt olmaz</td></tr></table>
+</section>
+<section id="puanlama" class="">
+<h2>Puanlama uyumu bağlama göre değişiyor</h2>
+<div style="position:relative;width:1664px;height:290px">
+<div style="position:absolute;left:0;top:130px;width:1664px;height:88px;background:#E4EAF3"></div>
+<div style="position:absolute;left:499px;top:130px;width:832px;height:88px;background:#17233B"></div>
+<div style="position:absolute;left:1161px;top:70px;width:8px;height:148px;background:#F2B33D"></div>
+<p style="position:absolute;left:499px;top:78px;width:640px;font-size:28px">Çalışmaların çoğunda insan–model uyumu</p>
+<p style="position:absolute;left:1161px;top:20px;width:503px;font-size:28px"><b>Yaygın alt eşik: 0,70</b></p><p style="position:absolute;left:0px;top:236px;width:80px;margin:0;font-size:24px;text-align:left">0</p><p style="position:absolute;left:459px;top:236px;width:80px;margin:0;font-size:24px;text-align:center">0,30</p><p style="position:absolute;left:1124px;top:236px;width:80px;margin:0;font-size:24px;text-align:center">0,70</p><p style="position:absolute;left:1291px;top:236px;width:80px;margin:0;font-size:24px;text-align:center">0,80</p><p style="position:absolute;left:1584px;top:236px;width:80px;margin:0;font-size:24px;text-align:right">1</p></div>
+<div class="row" style="margin-top:40px"><div class="card"><h3>Daha güvenli</h3><p>Kısa ve doğru yanıtı belirgin maddeler. Demir (2023): yanıtı metinde geçen kısa cevaplı maddelerde uyum tam (30 öğrenci).</p></div>
+<div class="card"><h3>İnsan şart</h3><p>Yorum ve özgün düşünce isteyen metinler. Gaggioli vd. (2025): beş modelde uyum sıfıra yakın.</p></div></div>
+<p class="source">Kaynak: Li vd. (2025), 65 çalışma, ilk sürümdeki aralık; eşik: Williamson vd. (2012), ağırlıklı kappa</p>
+</section>
+<section id="maddeler" class="">
+<h2>Yapay zekâ sorusu taslaktır, bitmiş soru değil</h2>
+<div class="row"><div class="card"><h3>Uzmana denk</h3><p style="margin-bottom:28px">Linde vd. (2026): 24 GPT-4o ve 24 uzman maddesi, 128 katılımcı</p>
+<table style="width:716px"><tr><th>İstatistik</th><th>Uzman</th><th>GPT-4o</th></tr><tr><td>Güçlük</td><td>0,65</td><td>0,67</td></tr><tr><td>Ayırt edicilik</td><td>0,27</td><td>0,29</td></tr></table>
+<p style="margin-top:28px">Anlamlı fark yok; ancak maddeler önce ekipçe denetlendi.</p></div>
+<div class="card"><h3>Uzmandan zayıf</h3><p style="margin-bottom:28px">Ouh vd. (2026): bir bilişim dersi, ChatGPT maddeleri</p><ul style="margin:0;padding-left:40px;font-size:32px;line-height:1.7"><li>Daha kolay</li><li>Daha az ayırt edici</li><li>Çeldiricileri daha zayıf</li></ul></div></div>
+</section>
+<section id="riskler" class="">
+<h2>Beş temel risk</h2>
+<div class="row"><div class="card night" style="flex:none;width:640px"><h3>Yanlılık</h3><p class="big" style="color:#F2B33D">%61,3</p><p style="margin-top:24px">Ana dili İngilizce olmayanların 91 TOEFL metninde, yedi tespit aracının ortalama yanlış “yapay zekâ” işaretleme oranı.</p></div>
+<div class="grid" style="flex:1;align-content:space-between"><div><h3>Geçerlik</h3><p>Model, uzunluk gibi yüzeysel özellikleri ödüllendirebilir.</p></div><div><h3>Gizlilik</h3><p>Yanıtlar kişisel veri içerebilir; yurt dışına aktarılabilir.</p></div><div><h3>Dürüstlük</h3><p>Yalnızca ürüne bakan ödev zayıf kanıt üretir.</p></div><div><h3>Bağımlılık</h3><p>Öğretmen, öğrenci hatalarını ilk elden göremez olur.</p></div></div></div>
+<p class="source">Kaynak: Liang vd. (2023). Oran 2023 tarihli araçlara aittir.</p>
+</section>
+<section id="yasal" class="">
+<h2>Yasal ve etik çerçeve</h2><table><tr><th>Kurum</th><th>Düzenleme</th><th>Ne anlama geliyor?</th></tr><tr><td><b>MEB</b></td><td>Politika Belgesi ve Eylem Planı (Haziran 2025); Etik Kılavuz (Ocak 2026)</td><td>Ölçme süreçlerini kapsar; gerekli durumlarda Etik Beyan Formu doldurulur</td></tr><tr><td><b>YÖK</b></td><td>Üretken yapay zekâ etik rehberi (Nisan 2024)</td><td>Araştırma ve yayına yöneliktir; sınavlar için üniversite ilkelerine bakılır</td></tr><tr><td><b>KVKK</b></td><td>6698 sayılı Kanun, m. 11</td><td>Yalnızca otomatik sistemle oluşan aleyhte sonuca itiraz hakkı</td></tr><tr><td><b>Avrupa Birliği</b></td><td>Yapay Zekâ Yasası (2024)</td><td>Değerlendirme, kabul ve gözetim sistemleri yüksek riskli; yükümlülükler 2 Aralık 2027’de başlar</td></tr></table>
+</section>
+<section id="oneriler" class="">
+<h2>Uygulayıcılar için yedi öneri</h2><div class="grid"><div class="row" style="gap:28px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;width:56px;flex:none">1</p><div style="flex:1"><h3 style="margin-bottom:8px">Amacı belirleyin</h3><p>Düşük riskli, biçimlendirici kullanımla başlayın.</p></div></div><div class="row" style="gap:28px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;width:56px;flex:none">2</p><div style="flex:1"><h3 style="margin-bottom:8px">Son kararı insana bırakın</h3><p>Not ve geçme yalnızca otomatik puana dayanmasın.</p></div></div><div class="row" style="gap:28px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;width:56px;flex:none">3</p><div style="flex:1"><h3 style="margin-bottom:8px">Uyumu sınayın</h3><p>Yanıtların bir bölümünü siz de puanlayın.</p></div></div><div class="row" style="gap:28px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;width:56px;flex:none">4</p><div style="flex:1"><h3 style="margin-bottom:8px">Puanlama anahtarı verin</h3><p>Ölçüt, düzey ve örnek yanıtları yazın.</p></div></div><div class="row" style="gap:28px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;width:56px;flex:none">5</p><div style="flex:1"><h3 style="margin-bottom:8px">Her maddeyi denetleyin</h3><p>Doğruluk, kazanım ve çeldiriciye bakın.</p></div></div><div class="row" style="gap:28px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;width:56px;flex:none">6</p><div style="flex:1"><h3 style="margin-bottom:8px">Veriyi anonimleştirin</h3><p>Ad, numara ve okul bilgisini silin.</p></div></div><div class="row" style="gap:28px"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1;width:56px;flex:none">7</p><div style="flex:1"><h3 style="margin-bottom:8px">Şeffaf olun</h3><p>Kullanımı bildirin, itiraz yolu tanıyın.</p></div></div></div>
+</section>
+<section id="sonuc" class="accent">
+<h2>Sonuç</h2><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;line-height:1.2;margin-top:80px">Yapay zekâ taslağı ve ön puanı üretir; öğretmen denetler ve karar verir.</p>
+<p class="lead" style="margin-top:64px;width:1400px">Zaman kazandırabilir, ancak mevcut kanıtlar denetimsiz kullanımı desteklemiyor. Türkçe yanıtlarla, büyük örneklemli araştırmalara ihtiyaç var.</p>
+</section>
+<section id="kaynaklar" class="">
+<h2>Kaynaklar</h2><div class="grid refs"><p>Avrupa Birliği (2024). Regulation (EU) 2024/1689, Annex III.</p><p>Demir, S. (2023). International Journal of Turkish Education Sciences, 2023(21).</p><p>Future of Privacy Forum (2026). The AI Act implementation timeline.</p><p>Gaggioli, A. vd. (2025). arXiv:2508.02442.</p><p>Kişisel Verilerin Korunması Kanunu, No. 6698, m. 11/1-g (2016).</p><p>Li, H. vd. (2025). arXiv:2512.14561.</p><p>Liang, W. vd. (2023). Patterns, 4(7), 100779.</p><p>Linde, P. vd. (2026). npj Digital Medicine.</p><p>Millî Eğitim Bakanlığı (2025). Politika Belgesi ve Eylem Planı.</p><p>Millî Eğitim Bakanlığı (2026). Yapay Zekâ Uygulamaları Etik Kılavuzu.</p><p>Ouh, E. L. vd. (2026). ACM Transactions on Computing Education.</p><p>Williamson, D. M. vd. (2012). Educational Measurement: Issues and Practice, 31(1).</p><p>Yükseköğretim Kurulu (2024). Üretken Yapay Zekâ Kullanımına Dair Etik Rehber.</p></div>
+</section>
+</main>
+<nav aria-label="Slayt gezinme"><button id="prev" aria-label="Önceki slayt">‹</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Sonraki slayt">›</button></nav>
+<script>
+const deck=document.getElementById('deck'),slides=[...deck.children],prev=document.getElementById('prev'),next=document.getElementById('next');
+let n=0,x0=null;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform=`scale(${k}) translate(-50%,-50%)`}
+function show(i,save=true){n=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('on',j===n));document.getElementById('count').textContent=`${n+1} / ${slides.length}`;prev.disabled=n===0;next.disabled=n===slides.length-1;if(save)history.replaceState(null,'','#'+(n+1))}
+const fromHash=()=>show((parseInt(location.hash.slice(1))||1)-1,false);
+prev.onclick=()=>show(n-1);next.onclick=()=>show(n+1);
+addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName==='BUTTON')return;if(['ArrowRight','PageDown',' '].includes(e.key))show(n+1);else if(['ArrowLeft','PageUp'].includes(e.key))show(n-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1)});
+addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(n+(d<0?1:-1))});
+addEventListener('resize',fit);addEventListener('hashchange',fromHash);fit();fromHash();
+</script>
+</body>
+</html>
